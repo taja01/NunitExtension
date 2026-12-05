@@ -23,6 +23,7 @@ namespace DeepCompare.NUnitExtension
     {
         private readonly object _expected = expected;
         private readonly DeepCompareOptions _options = options ?? new DeepCompareOptions();
+        private bool _truncated;
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<Type, PropertyInfo[]> _propsCache = new();
 
@@ -31,6 +32,7 @@ namespace DeepCompare.NUnitExtension
             return _propsCache.GetOrAdd(t, type =>
                 type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
                     .Where(property => property.GetIndexParameters().Length == 0)
+                    .Where(property => property.GetMethod?.IsPublic == true)
                     .ToArray());
         }
 
@@ -44,6 +46,11 @@ namespace DeepCompare.NUnitExtension
         /// </summary>
         public int MaxDifferences => _options.MaxDifferences;
 
+        /// <summary>
+        /// Indicates whether more differences existed beyond the configured reporting limit.
+        /// </summary>
+        public bool WasTruncated => _truncated;
+
         // --- helpers for early-exit when MaxDifferences reached ---
         /// <summary>
         /// Adds a single difference and returns true when the configured max-differences threshold has been reached.
@@ -52,8 +59,14 @@ namespace DeepCompare.NUnitExtension
         private bool TryAddDifference(List<(bool Success, string PropertyName, object? ExpectedValue, object? ActualValue)> diffs,
             (bool Success, string PropertyName, object? ExpectedValue, object? ActualValue) diff)
         {
-            diffs.Add(diff);
-            return diffs.Count >= _options.MaxDifferences;
+            if (diffs.Count < _options.MaxDifferences)
+            {
+                diffs.Add(diff);
+                return false;
+            }
+
+            _truncated = true;
+            return false;
         }
 
         /// <summary>
@@ -65,12 +78,16 @@ namespace DeepCompare.NUnitExtension
         {
             foreach (var item in items)
             {
-                diffs.Add(item);
-                if (diffs.Count >= _options.MaxDifferences)
+                if (diffs.Count < _options.MaxDifferences)
                 {
-                    return true;
+                    diffs.Add(item);
+                }
+                else
+                {
+                    _truncated = true;
                 }
             }
+
             return false;
         }
 

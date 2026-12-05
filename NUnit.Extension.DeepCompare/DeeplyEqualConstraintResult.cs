@@ -45,10 +45,10 @@ namespace DeepCompare.NUnitExtension
                 return;
             }
 
-            var limit = ((DeeplyEqualConstraint)_constraint).MaxDifferences;
-            if (limit == errors.Count)
+            var deepConstraint = (DeeplyEqualConstraint)_constraint;
+            if (deepConstraint.WasTruncated)
             {
-                writer.WriteLine($"Maximum limit of {limit} reached.");
+                writer.WriteLine($"Maximum limit of {deepConstraint.MaxDifferences} reached.");
             }
 
             writer.WriteLine($"Differences found: {errors.Count}. The details are as follows:");
