@@ -5,3 +5,8 @@ Remove-Item -Recurse -Force -LiteralPath "bin","obj",".vs","artifacts" -ErrorAct
 dotnet restore
 dotnet build
 dotnet test --no-build
+
+New version:
+bump version in csproj file
+git tag v1.0.x
+git push origin v1.0.x
