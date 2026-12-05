@@ -1,4 +1,4 @@
-# DeepCompare.NUnitExtension
+# TestForge.DeepCompare.NUnit
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -16,13 +16,13 @@ When testing complex object trees, NUnit's built-in `Assert.AreEqual()` provides
 
 ## Installation
 
-dotnet add package DeepCompare.NUnitExtension
+dotnet add package TestForge.DeepCompare.NUnit
 
 ## Quick Start
 
 ### Basic Usage
 ```
-using DeepCompare.NUnitExtension;
+using TestForge.DeepCompare.NUnit;
 
 var response1 = new ResponseBody 
 { 
@@ -258,4 +258,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Repository
 
-[https://github.com/taja01/NunitExtension](https://github.com/taja01/NunitExtension)
+[https://github.com/taja01/TestForge.DeepCompare.NUnit](https://github.com/taja01/TestForge.DeepCompare.NUnit)
