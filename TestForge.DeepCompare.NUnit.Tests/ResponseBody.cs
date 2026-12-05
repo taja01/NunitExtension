@@ -1,4 +1,4 @@
-﻿namespace DeepCompare.NUnitExtension.Tests
+﻿namespace TestForge.DeepCompare.NUnit.Tests
 {
     internal class ResponseBody
     {

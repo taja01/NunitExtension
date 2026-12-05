@@ -3,10 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.2.11415.280
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DeepCompare.NUnitExtension", "NUnit.Extension.DeepCompare\DeepCompare.NUnitExtension.csproj", "{ADFB8528-2567-440F-8954-87593AFBE72E}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DeepCompare.NUnitExtension.Tests", "NUnit.Extension.DeepCompare.Tests\DeepCompare.NUnitExtension.Tests.csproj", "{89051B48-6D3F-40B9-8962-219363CEF5B9}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{4E228B69-3DAF-4C4A-B75C-B67779713939}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
@@ -15,20 +11,24 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestForge.DeepCompare.NUnit", "TestForge.DeepCompare.NUnit\TestForge.DeepCompare.NUnit.csproj", "{F1ABE55D-06A2-7E5B-4876-3F90F647E0B6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestForge.DeepCompare.NUnit.Tests", "TestForge.DeepCompare.NUnit.Tests\TestForge.DeepCompare.NUnit.Tests.csproj", "{151BD6E5-2870-C67E-C136-BD939324267C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{ADFB8528-2567-440F-8954-87593AFBE72E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{ADFB8528-2567-440F-8954-87593AFBE72E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{ADFB8528-2567-440F-8954-87593AFBE72E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{ADFB8528-2567-440F-8954-87593AFBE72E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{89051B48-6D3F-40B9-8962-219363CEF5B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{89051B48-6D3F-40B9-8962-219363CEF5B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{89051B48-6D3F-40B9-8962-219363CEF5B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{89051B48-6D3F-40B9-8962-219363CEF5B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1ABE55D-06A2-7E5B-4876-3F90F647E0B6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1ABE55D-06A2-7E5B-4876-3F90F647E0B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1ABE55D-06A2-7E5B-4876-3F90F647E0B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1ABE55D-06A2-7E5B-4876-3F90F647E0B6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{151BD6E5-2870-C67E-C136-BD939324267C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{151BD6E5-2870-C67E-C136-BD939324267C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{151BD6E5-2870-C67E-C136-BD939324267C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{151BD6E5-2870-C67E-C136-BD939324267C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace DeepCompare.NUnitExtension
+namespace TestForge.DeepCompare.NUnit
 {
     /// <summary>
     /// Compares object references for equality using reference identity.

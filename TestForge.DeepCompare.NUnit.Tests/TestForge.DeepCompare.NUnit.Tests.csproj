@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\NUnit.Extension.DeepCompare\DeepCompare.NUnitExtension.csproj" />
+    <ProjectReference Include="..\TestForge.DeepCompare.NUnit\TestForge.DeepCompare.NUnit.csproj" />
   </ItemGroup>
 
 </Project>

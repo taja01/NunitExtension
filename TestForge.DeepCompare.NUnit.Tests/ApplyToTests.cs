@@ -1,7 +1,8 @@
+using DeepCompare.NUnitExtension;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 
-namespace DeepCompare.NUnitExtension.Tests
+namespace TestForge.DeepCompare.NUnit.Tests
 {
     [TestFixture]
     public class ApplyToTests

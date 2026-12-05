@@ -1,6 +1,7 @@
+using DeepCompare.NUnitExtension;
 using NUnit.Framework;
 
-namespace DeepCompare.NUnitExtension.Tests
+namespace TestForge.DeepCompare.NUnit.Tests
 {
     [TestFixture]
     public class CollectionEdgeCasesTests

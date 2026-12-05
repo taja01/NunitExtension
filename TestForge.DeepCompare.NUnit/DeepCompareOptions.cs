@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace DeepCompare.NUnitExtension
+﻿namespace TestForge.DeepCompare.NUnit
 {
     /// <summary>
     /// Options to control deep comparison behavior.

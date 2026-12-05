@@ -1,6 +1,7 @@
 ﻿using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Reflection;
+using TestForge.DeepCompare.NUnit;
 
 #pragma warning disable CS8601
 #pragma warning disable CS8602

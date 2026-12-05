@@ -1,6 +1,7 @@
-﻿using NUnit.Framework.Constraints;
+﻿using DeepCompare.NUnitExtension;
+using NUnit.Framework.Constraints;
 
-namespace DeepCompare.NUnitExtension
+namespace TestForge.DeepCompare.NUnit
 {
     /// <summary>
     /// Represents the result of applying a <see cref="DeeplyEqualConstraint"/> to an actual value.
