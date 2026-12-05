@@ -7,3 +7,7 @@
 **/bin
 **/TestResults
 **/.vs
+
+artifacts/
+*.nupkg
+*.snupkg
