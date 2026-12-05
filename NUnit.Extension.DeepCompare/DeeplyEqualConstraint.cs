@@ -206,6 +206,20 @@ namespace DeepCompare.NUnitExtension
                 return differences;
             }
 
+            // Sets are unordered. Compare membership and count instead of enumeration order.
+            if (IsSetType(expectedType) && IsSetType(actualType))
+            {
+                var nestedResult = CompareSets(expected, actual, parentPropertyName, visited);
+                if (nestedResult.Any(x => !x.Success))
+                {
+                    if (TryAddRange(differences, nestedResult))
+                    {
+                        return differences;
+                    }
+                }
+                return differences;
+            }
+
             // Collections (ICollection) - prefer IList for index-based comparison
             if (expectedType.GetInterface(nameof(ICollection)) != null)
             {
@@ -221,6 +235,20 @@ namespace DeepCompare.NUnitExtension
                     }
                     return differences;
                 }
+            }
+
+            // Generic or read-only enumerables that do not implement nongeneric ICollection.
+            if (expected is IEnumerable expectedEnumerable && actual is IEnumerable actualEnumerable)
+            {
+                var nestedResult = CompareEnumerables(expectedEnumerable, actualEnumerable, parentPropertyName, visited);
+                if (nestedResult.Any(x => !x.Success))
+                {
+                    if (TryAddRange(differences, nestedResult))
+                    {
+                        return differences;
+                    }
+                }
+                return differences;
             }
 
             // Reference type: iterate properties
@@ -255,10 +283,40 @@ namespace DeepCompare.NUnitExtension
                     continue;
                 }
 
+                // Sets are compared by membership, regardless of enumeration order.
+                if (IsSetType(expectedValue.GetType()) && IsSetType(actualValue.GetType()))
+                {
+                    var nested = CompareSets(expectedValue, actualValue, fullName, visited);
+                    if (nested.Any(x => !x.Success))
+                    {
+                        if (TryAddRange(differences, nested))
+                        {
+                            return differences;
+                        }
+                    }
+                    continue;
+                }
+
                 // If collection
                 if (expectedValue is ICollection expectedColl && actualValue is ICollection actualColl)
                 {
                     var nested = CompareLists(expectedColl, actualColl, fullName, visited);
+                    if (nested.Any(x => !x.Success))
+                    {
+                        if (TryAddRange(differences, nested))
+                        {
+                            return differences;
+                        }
+                    }
+                    continue;
+                }
+
+                // IReadOnlyCollection/IEnumerable properties that do not implement nongeneric ICollection.
+                if (expectedValue is not string && actualValue is not string
+                    && expectedValue is IEnumerable expectedPropertyEnumerable
+                    && actualValue is IEnumerable actualPropertyEnumerable)
+                {
+                    var nested = CompareEnumerables(expectedPropertyEnumerable, actualPropertyEnumerable, fullName, visited);
                     if (nested.Any(x => !x.Success))
                     {
                         if (TryAddRange(differences, nested))
@@ -506,6 +564,83 @@ namespace DeepCompare.NUnitExtension
         private static string FormatKey(object? key)
         {
             return key == null ? "null" : key is string s ? s : key.ToString() ?? "key";
+        }
+
+        private List<(bool Success, string PropertyName, object? ExpectedValue, object? ActualValue)> CompareSets(
+            object expectedSet,
+            object actualSet,
+            string parentPropertyName,
+            HashSet<(object? expected, object? actual)> visited)
+        {
+            var differences = new List<(bool, string, object?, object?)>();
+            var expectedEntries = ((IEnumerable)expectedSet).Cast<object?>().ToList();
+            var actualEntries = ((IEnumerable)actualSet).Cast<object?>().ToList();
+
+            if (expectedEntries.Count != actualEntries.Count)
+            {
+                if (TryAddDifference(differences, (false, JoinPath(parentPropertyName, "Count"), $"Count {expectedEntries.Count}", $"Count {actualEntries.Count}")))
+                {
+                    return differences;
+                }
+            }
+
+            foreach (var expectedEntry in expectedEntries)
+            {
+                if (!actualEntries.Any(actualEntry => KeysEqual(expectedEntry, actualEntry)))
+                {
+                    var elementPath = JoinPath(parentPropertyName, $"[{FormatKey(expectedEntry)}]");
+                    if (TryAddDifference(differences, (false, elementPath, expectedEntry, null)))
+                    {
+                        return differences;
+                    }
+                }
+            }
+
+            foreach (var actualEntry in actualEntries)
+            {
+                if (!expectedEntries.Any(expectedEntry => KeysEqual(expectedEntry, actualEntry)))
+                {
+                    var elementPath = JoinPath(parentPropertyName, $"[{FormatKey(actualEntry)}]");
+                    if (TryAddDifference(differences, (false, elementPath, null, actualEntry)))
+                    {
+                        return differences;
+                    }
+                }
+            }
+
+            return differences;
+        }
+
+        private List<(bool Success, string PropertyName, object? ExpectedValue, object? ActualValue)> CompareEnumerables(
+            IEnumerable expectedEnumerable,
+            IEnumerable actualEnumerable,
+            string parentPropertyName,
+            HashSet<(object? expected, object? actual)> visited)
+        {
+            var differences = new List<(bool, string, object?, object?)>();
+            var expectedEntries = expectedEnumerable.Cast<object?>().ToList();
+            var actualEntries = actualEnumerable.Cast<object?>().ToList();
+
+            if (expectedEntries.Count != actualEntries.Count)
+            {
+                if (TryAddDifference(differences, (false, JoinPath(parentPropertyName, "Count"), $"Count {expectedEntries.Count}", $"Count {actualEntries.Count}")))
+                {
+                    return differences;
+                }
+            }
+
+            var comparedCount = Math.Min(expectedEntries.Count, actualEntries.Count);
+            for (var i = 0; i < comparedCount; i++)
+            {
+                var elementPath = JoinPath(parentPropertyName, $"[{i}]");
+                var nested = DeepCompare(expectedEntries[i], actualEntries[i], elementPath, visited);
+                if (nested.Any(x => !x.Success) && TryAddRange(differences, nested))
+                {
+                    return differences;
+                }
+            }
+
+            return differences;
         }
 
         private List<(bool Success, string PropertyName, object? ExpectedValue, object? ActualValue)> CompareLists(
@@ -817,6 +952,11 @@ namespace DeepCompare.NUnitExtension
             }
 
             return t.IsGenericType && t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IEnumerable<>));
+        }
+
+        private static bool IsSetType(Type t)
+        {
+            return t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ISet<>));
         }
 
         private static bool IsDictionaryType(Type t)
