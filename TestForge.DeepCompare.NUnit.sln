@@ -10,6 +10,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		.github\workflows\ci.yml = .github\workflows\ci.yml
 		.github\dependabot.yml = .github\dependabot.yml
 		README.md = README.md
+		UsefullCommands.txt = UsefullCommands.txt
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestForge.DeepCompare.NUnit", "TestForge.DeepCompare.NUnit\TestForge.DeepCompare.NUnit.csproj", "{F1ABE55D-06A2-7E5B-4876-3F90F647E0B6}"
