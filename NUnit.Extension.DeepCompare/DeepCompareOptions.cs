@@ -50,6 +50,11 @@ namespace DeepCompare.NUnitExtension
         /// </summary>
         public DeepCompareOptions WithGlobalDateTimeTolerance(TimeSpan tolerance)
         {
+            if (tolerance < TimeSpan.Zero)
+            {
+                throw new ArgumentOutOfRangeException(nameof(tolerance), "Tolerance must be non-negative.");
+            }
+
             GlobalDateTimeTolerance = tolerance;
             return this;
         }
@@ -59,6 +64,11 @@ namespace DeepCompare.NUnitExtension
         /// </summary>
         public DeepCompareOptions WithDateTimeTolerance(string propertyPath, TimeSpan tolerance)
         {
+            if (tolerance < TimeSpan.Zero)
+            {
+                throw new ArgumentOutOfRangeException(nameof(tolerance), "Tolerance must be non-negative.");
+            }
+
             if (!string.IsNullOrEmpty(propertyPath))
             {
                 DateTimeTolerances[propertyPath] = tolerance;

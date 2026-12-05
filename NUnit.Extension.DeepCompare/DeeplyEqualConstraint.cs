@@ -925,7 +925,13 @@ namespace DeepCompare.NUnitExtension
                 return matched;
             }
 
-            var diff = (expectedDto - actualDto);
+            if (!expectedDto.HasValue || !actualDto.HasValue)
+            {
+                matched = false;
+                return false;
+            }
+
+            var diff = (expectedDto.Value - actualDto.Value).Duration();
             matched = diff <= tolerance.Value;
             return matched;
         }
