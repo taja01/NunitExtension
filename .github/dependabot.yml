@@ -1,12 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: "nuget"
-    directory: "/NUnit.Extension.DeepCompare"
+    directory: "/TestForge.DeepCompare.NUnit"
     schedule:
       interval: "weekly"
 
   - package-ecosystem: "nuget"
-    directory: "/NUnit.Extension.DeepCompare.Tests"
+    directory: "/TestForge.DeepCompare.NUnit.Tests"
     schedule:
       interval: "weekly"
 
