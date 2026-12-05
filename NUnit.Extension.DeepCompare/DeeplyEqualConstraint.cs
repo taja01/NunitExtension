@@ -28,7 +28,10 @@ namespace DeepCompare.NUnitExtension
 
         private static PropertyInfo[] GetPropertiesCached(Type t)
         {
-            return _propsCache.GetOrAdd(t, _ => t.GetProperties(BindingFlags.Public | BindingFlags.Instance));
+            return _propsCache.GetOrAdd(t, type =>
+                type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                    .Where(property => property.GetIndexParameters().Length == 0)
+                    .ToArray());
         }
 
         /// <summary>
