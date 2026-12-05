@@ -1,13 +1,12 @@
-﻿using NUnit.Framework.Constraints;
+﻿using global::NUnit.Framework.Constraints;
 using System.Collections;
 using System.Reflection;
-using TestForge.DeepCompare.NUnit;
 
 #pragma warning disable CS8601
 #pragma warning disable CS8602
 #pragma warning disable CS8604
 
-namespace DeepCompare.NUnitExtension
+namespace TestForge.DeepCompare.NUnit
 {
     /// <summary>
     /// Constraint that performs a deep, recursive comparison between an actual value and an expected object.

@@ -1,5 +1,4 @@
-﻿using DeepCompare.NUnitExtension;
-using NUnit.Framework;
+﻿using NUnit.Framework;
 
 namespace TestForge.DeepCompare.NUnit.Tests
 {

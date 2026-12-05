@@ -1,4 +1,3 @@
-using DeepCompare.NUnitExtension;
 using NUnit.Framework;
 
 namespace TestForge.DeepCompare.NUnit.Tests
@@ -161,7 +160,7 @@ namespace TestForge.DeepCompare.NUnit.Tests
             var node1 = new DoublyLinkedNode { Value = 1 };
             var node2 = new DoublyLinkedNode { Value = 2 };
             var node3 = new DoublyLinkedNode { Value = 3 };
-            
+
             node1.Next = node2;
             node2.Previous = node1;
             node2.Next = node3;
@@ -172,7 +171,7 @@ namespace TestForge.DeepCompare.NUnit.Tests
             var other1 = new DoublyLinkedNode { Value = 1 };
             var other2 = new DoublyLinkedNode { Value = 2 };
             var other3 = new DoublyLinkedNode { Value = 3 };
-            
+
             other1.Next = other2;
             other2.Previous = other1;
             other2.Next = other3;

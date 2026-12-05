@@ -1,9 +1,8 @@
-﻿using NUnit.Framework.Constraints;
-using TestForge.DeepCompare.NUnit;
+﻿using global::NUnit.Framework.Constraints;
 
-namespace DeepCompare.NUnitExtension
+namespace TestForge.DeepCompare.NUnit
 {
-    public class Matches : NUnit.Framework.Is
+    public class Matches : global::NUnit.Framework.Is
     {
         public static DeeplyEqualConstraint DeeplyWith(object expected, System.Action<DeepCompareOptions>? configure = null)
         {
